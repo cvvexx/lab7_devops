@@ -50,4 +50,6 @@ def test_delete_user(client, user_id):
     response = client.delete(URL, params={"user_id": user_id})
     assert response.status_code == 204
     assert response.content == b""
-    assert client.get(f"{URL}/{user_id}").status_code == 404
+    deleted = client.get(f"{URL}/{user_id}")
+    assert deleted.status_code == 404
+    assert deleted.json() == {"detail": "User not found"}
